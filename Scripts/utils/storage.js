@@ -9,3 +9,42 @@ export function obtenerHistorial() {
         return [];
     }
 }
+
+export function guardarHistorial(ciudad) {
+    let historial = obtenerHistorial();
+
+    historial = historial.filter(
+        item => item.id !== ciudad.id
+    );
+
+    historial.unshift(ciudad);
+
+    historial = historial.slice(0, MAX_HISTORIAL);
+
+    localStorage.setItem(API_HISTORIAL, JSON.stringify(historial));
+}
+
+// Eliminar una ciudad del historial
+export function eliminarHistorial(id) {
+    const historial = obtenerHistorial().filter(
+        ciudad => ciudad.id !== id
+    );
+
+    localStorage.setItem(API_HISTORIAL, JSON.stringify(historial));
+}
+
+// Obtener la unidad de temperatura
+export function obtenerUnidad() {
+    try {
+        const unidad = localStorage.getItem(API_UNIDAD);
+
+        return unidad === "fahrenheit" ? "fahrenheit" : "celsius";
+    } catch (error) {
+        return "celsius";
+    }
+}
+
+// Guardar la unidad de temperatura
+export function guardarUnidad(unidad) {
+    localStorage.setItem(API_UNIDAD, unidad);
+}
