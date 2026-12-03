@@ -15,3 +15,24 @@ export async function buscarCiudades (nombre) {
     return ciudades;
 }
 
+export async function consultarClima(ciudad) {
+    const datos = await obtenerClima(
+        ciudad.latitude,
+        ciudad.longitude
+    );
+
+    return {
+        ciudad: ciudad.name,
+        region: ciudad.admin1 || "",
+        pais: ciudad.country || "",
+        temperatura: datos.current.temperatura_2m,
+        viento: datos.current.wind_speed_10m,
+        humedad: datos.current.relative_humidity_2m,
+        sensacion: datos.current.apparent_temperature,
+        codigoClima: datos.current.weather_code,
+        hora: datos.current.time,
+        zonaHoraria: datos.timezone,
+        temperaturas: datos.hourly.temperature_2m,
+        horas: datos.hourly.time
+    };
+}
