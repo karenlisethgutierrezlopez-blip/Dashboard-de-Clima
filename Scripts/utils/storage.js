@@ -31,3 +31,12 @@ export function eliminarHistorial(id) {
 
     localStorage.setItem(API_HISTORIAL, JSON.stringify(historial));
 }
+export function obtenerUnidad() {
+    try {
+        const unidad = localStorage.getItem(API_UNIDAD);
+
+        return unidad === "fahrenheit" ? "fahrenheit" : "celsius";
+    } catch (error) {
+        return "celsius";
+    }
+}
