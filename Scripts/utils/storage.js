@@ -40,3 +40,7 @@ export function obtenerUnidad() {
         return "celsius";
     }
 }
+
+export function guardarUnidad(unidad) {
+    localStorage.setItem(API_UNIDAD, unidad);
+}
