@@ -1,4 +1,3 @@
-
 export function convertirTemperatura(temperatura, unidad) {
     if (unidad === "fahrenheit") {
         return (temperatura * 9 / 5) + 32;

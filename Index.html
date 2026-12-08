@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,16 +11,18 @@
     <header>
         <h1>Dashboard de clima</h1>
     </header>
-    
+
     <main>
         <section id="busqueda">
             <h2>Consultar ciudad</h2>
 
             <form id="formbusqueda">
                 <input
-                type="text"
-                id="nombreCiudad"
-                placeholder="Escribe una ciudad">
+                    type="text"
+                    id="nombreCiudad"
+                    placeholder="Escribe una ciudad"
+                    required
+                >
 
                 <button type="submit" id="btnbuscar">Buscar</button>
             </form>
@@ -31,11 +33,14 @@
 
         <section id="clima">
             <h2>Información del clima</h2>
-            <div id="InfomacionClima"></div>
+            <div id="informacionClima"></div>
         </section>
-
+        
         <section id="comparacion">
-            <h2>Comparación de temperatura</h2>
+            <h2>Requisito adicional</h2>
+            <p id="descripcionRequisito">
+                Comparación de la temperatura actual con la de hace 24 horas.
+            </p>
             <div id="temperaturaAnterior"></div>
         </section>
 
@@ -46,5 +51,6 @@
     </main>
 
     <script type="module" src="Scripts/main.js"></script>
+
 </body>
 </html>

@@ -1,0 +1,259 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #edf2f8;
+    color: #333;
+}
+
+header {
+    width: 95%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 15px 10px;
+    background-color: transparent;
+    color: #333;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+main {
+    width: 95%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 15px 20px;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+section {
+    background-color: white;
+    padding: 18px;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+}
+
+section h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+#busqueda h2 {
+    display: none;
+}
+
+#formbusqueda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#nombreCiudad {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+#btnbuscar {
+    background-color: #2563eb;
+    color: white;
+    border: 1px solid #2563eb;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#selectorUnidad {
+    padding: 10px;
+    border: 1px solid #2563eb;
+    border-radius: 5px;
+    background-color: white;
+    color: #2563eb;
+    cursor: pointer;
+}
+
+button {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+#resultados button {
+    background-color: white;
+    color: #2563eb;
+    border: 1px solid #dce3ec;
+    border-radius: 5px;
+    padding: 10px;
+    text-align: left;
+}
+
+#informacionClima {
+    line-height: 1.6;
+}
+
+#informacionClima h3 {
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+#informacionClima h2 {
+    font-size: 38px;
+    margin: 8px 0;
+    color: #222;
+}
+
+#informacionClima p {
+    font-size: 15px;
+    color: #555;
+}
+
+#comparacion h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+#descripcionRequisito {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#temperaturaAnterior {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+#listaHistorial {
+    display: flex;
+    flex-direction: column;
+}
+
+#listaHistorial div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#listaHistorial div:last-child {
+    border-bottom: none;
+}
+
+#listaHistorial button:first-child {
+    background-color: transparent;
+    color: #2563eb;
+    border: none;
+    text-align: left;
+    padding: 5px 0;
+}
+
+#listaHistorial button:last-child {
+    background-color: white;
+    color: #dc2626;
+    border: 1px solid #dc2626;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+#mensaje {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #dc2626;
+}
+
+@media (min-width: 600px) {
+
+    header {
+        width: 90%;
+    }
+
+    main {
+        width: 90%;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    #busqueda {
+        grid-column: 1 / -1;
+    }
+
+    #clima {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #comparacion {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    #historial {
+        grid-column: 2;
+        grid-row: 2 / 4;
+    }
+}
+
+@media (min-width: 900px) {
+
+    header {
+        width: 85%;
+        padding-top: 25px;
+    }
+
+    main {
+        width: 85%;
+        grid-template-columns: 2fr 1fr;
+        gap: 15px;
+    }
+
+    #busqueda {
+        grid-column: 1 / -1;
+    }
+
+    #clima {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #comparacion {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    #historial {
+        grid-column: 2;
+        grid-row: 2 / 4;
+    }
+}
